@@ -1,0 +1,279 @@
+import { useState, useEffect } from "react";
+
+const pools = [
+  { // Chest & Triceps
+    core: [{ name: "Flat Barbell Bench Press", sets: 4, reps: "6–8", rest: "2 min", note: "Primary strength movement — form first" }],
+    rotation: [
+      [{ name: "Incline Dumbbell Press", sets: 3, reps: "10–12", rest: "75s", note: "Upper chest" }, { name: "Cable Chest Fly", sets: 3, reps: "12–15", rest: "60s", note: "Squeeze at centre" }, { name: "Tricep Rope Pushdown", sets: 3, reps: "12–15", rest: "60s", note: "Elbows pinned to sides" }, { name: "Overhead DB Tricep Extension", sets: 3, reps: "10–12", rest: "60s", note: "Long head stretch" }, { name: "Close-Grip Bench Press", sets: 3, reps: "8–10", rest: "75s", note: "Tricep compound" }, { name: "Decline Dumbbell Press", sets: 3, reps: "10–12", rest: "75s", note: "Lower chest" }, { name: "Tricep Dips", sets: 3, reps: "10–12", rest: "60s", note: "Lean forward slightly" }, { name: "Push-Ups to Failure", sets: 2, reps: "Max", rest: "45s", note: "Finisher" }],
+      [{ name: "Machine Chest Press", sets: 3, reps: "10–12", rest: "75s", note: "Guided path" }, { name: "Incline Dumbbell Press", sets: 3, reps: "10–12", rest: "75s", note: "Upper chest" }, { name: "Cable Crossover", sets: 3, reps: "12–15", rest: "60s", note: "Constant tension" }, { name: "Tricep Rope Pushdown", sets: 4, reps: "12–15", rest: "60s", note: "Elbows pinned" }, { name: "Overhead DB Tricep Extension", sets: 3, reps: "10–12", rest: "60s", note: "Long head" }, { name: "Close-Grip Bench Press", sets: 3, reps: "8–10", rest: "75s", note: "Tricep press" }, { name: "Decline Dumbbell Press", sets: 3, reps: "10–12", rest: "75s", note: "Lower chest" }, { name: "Push-Ups to Failure", sets: 2, reps: "Max", rest: "45s", note: "Finisher" }],
+      [{ name: "Incline Dumbbell Press", sets: 4, reps: "10–12", rest: "75s", note: "Upper chest focus" }, { name: "Decline Dumbbell Press", sets: 3, reps: "10–12", rest: "75s", note: "Lower chest" }, { name: "Cable Crossover", sets: 3, reps: "12–15", rest: "60s", note: "Chest isolation" }, { name: "Tricep Dips", sets: 3, reps: "10–12", rest: "60s", note: "Lean forward" }, { name: "Tricep Rope Pushdown", sets: 3, reps: "12–15", rest: "60s", note: "" }, { name: "Overhead DB Tricep Extension", sets: 3, reps: "10–12", rest: "60s", note: "" }, { name: "Close-Grip Bench Press", sets: 3, reps: "8–10", rest: "75s", note: "" }, { name: "Push-Ups to Failure", sets: 2, reps: "Max", rest: "45s", note: "Finisher" }],
+    ]
+  },
+  { // Back & Biceps
+    core: [{ name: "Barbell Row", sets: 4, reps: "6–8", rest: "2 min", note: "Primary back strength movement" }],
+    rotation: [
+      [{ name: "Lat Pulldown", sets: 3, reps: "8–10", rest: "90s", note: "Pull to upper chest" }, { name: "Seated Cable Row", sets: 3, reps: "10–12", rest: "75s", note: "Drive elbows back" }, { name: "Single-Arm DB Row", sets: 3, reps: "10–12 each", rest: "60s", note: "" }, { name: "Face Pulls", sets: 3, reps: "15", rest: "60s", note: "Posture & rear delts" }, { name: "Barbell Curl", sets: 3, reps: "10–12", rest: "60s", note: "No swinging" }, { name: "Hammer Curl", sets: 3, reps: "12", rest: "45s", note: "Neutral grip" }, { name: "Incline Dumbbell Curl", sets: 3, reps: "10–12", rest: "60s", note: "Full stretch at bottom" }, { name: "Concentration Curl", sets: 3, reps: "12 each", rest: "45s", note: "Peak contraction" }],
+      [{ name: "Pull-Ups / Assisted Pull-Ups", sets: 3, reps: "6–10", rest: "90s", note: "Use assisted if needed" }, { name: "Seated Cable Row", sets: 3, reps: "10–12", rest: "75s", note: "Squeeze shoulder blades" }, { name: "T-Bar Row", sets: 3, reps: "10–12", rest: "75s", note: "Mid-back thickness" }, { name: "Face Pulls", sets: 3, reps: "15", rest: "60s", note: "Shoulder health" }, { name: "Barbell Curl", sets: 3, reps: "10–12", rest: "60s", note: "" }, { name: "Hammer Curl", sets: 3, reps: "12", rest: "45s", note: "" }, { name: "Bicep Curl 21s", sets: 2, reps: "21", rest: "75s", note: "Brutal finisher" }, { name: "Concentration Curl", sets: 3, reps: "12 each", rest: "45s", note: "" }],
+      [{ name: "Lat Pulldown", sets: 4, reps: "8–10", rest: "90s", note: "" }, { name: "Single-Arm DB Row", sets: 3, reps: "10–12 each", rest: "60s", note: "" }, { name: "Close-Grip Cable Row", sets: 3, reps: "10–12", rest: "75s", note: "Lat focus" }, { name: "Face Pulls", sets: 3, reps: "15", rest: "60s", note: "" }, { name: "Incline Dumbbell Curl", sets: 3, reps: "10–12", rest: "60s", note: "Long head stretch" }, { name: "Hammer Curl", sets: 3, reps: "12", rest: "45s", note: "" }, { name: "Barbell Curl", sets: 3, reps: "10–12", rest: "60s", note: "" }, { name: "Concentration Curl", sets: 3, reps: "12 each", rest: "45s", note: "" }],
+    ]
+  },
+  { // Legs & Core
+    core: [{ name: "Barbell Back Squat", sets: 4, reps: "6–8", rest: "2 min", note: "King of leg exercises — depth is key" }],
+    rotation: [
+      [{ name: "Romanian Deadlift", sets: 3, reps: "10–12", rest: "90s", note: "Hip hinge focus" }, { name: "Leg Press", sets: 3, reps: "12–15", rest: "75s", note: "Don't lock knees" }, { name: "Leg Curl Machine", sets: 3, reps: "12", rest: "60s", note: "Slow eccentric" }, { name: "Leg Extension Machine", sets: 3, reps: "12–15", rest: "60s", note: "Squeeze at top" }, { name: "Calf Raises", sets: 4, reps: "15–20", rest: "45s", note: "Full range" }, { name: "Seated Calf Raise", sets: 3, reps: "15–20", rest: "45s", note: "Soleus focus" }, { name: "Cable Crunch", sets: 3, reps: "15", rest: "45s", note: "Round into it" }, { name: "Plank", sets: 3, reps: "30–45s", rest: "45s", note: "Core finisher" }],
+      [{ name: "Bulgarian Split Squat", sets: 3, reps: "10 each", rest: "90s", note: "Rear foot elevated" }, { name: "Leg Press", sets: 4, reps: "12–15", rest: "75s", note: "Go heavy" }, { name: "Romanian Deadlift", sets: 3, reps: "10–12", rest: "90s", note: "Deep hamstring stretch" }, { name: "Leg Curl Machine", sets: 3, reps: "12", rest: "60s", note: "" }, { name: "Hip Thrust", sets: 3, reps: "10–12", rest: "75s", note: "Squeeze glutes at top" }, { name: "Calf Raises", sets: 4, reps: "15–20", rest: "45s", note: "" }, { name: "Plank", sets: 3, reps: "40–60s", rest: "45s", note: "" }, { name: "Ab Wheel / Hanging Knee Raise", sets: 3, reps: "10–15", rest: "45s", note: "Core finisher" }],
+      [{ name: "Hack Squat Machine", sets: 3, reps: "10–12", rest: "90s", note: "Great quad builder" }, { name: "Goblet Squat", sets: 3, reps: "12–15", rest: "60s", note: "Perfect mechanics" }, { name: "Romanian Deadlift", sets: 3, reps: "10–12", rest: "90s", note: "" }, { name: "Leg Curl Machine", sets: 3, reps: "12", rest: "60s", note: "" }, { name: "Back Extension", sets: 3, reps: "12–15", rest: "60s", note: "Posterior chain" }, { name: "Seated Calf Raise", sets: 4, reps: "15–20", rest: "45s", note: "" }, { name: "Cable Crunch", sets: 3, reps: "15", rest: "45s", note: "" }, { name: "Ab Wheel / Hanging Knee Raise", sets: 3, reps: "10–15", rest: "45s", note: "Core finisher" }],
+    ]
+  },
+  { // Shoulders & Traps
+    core: [{ name: "Barbell Overhead Press", sets: 4, reps: "6–8", rest: "2 min", note: "Primary shoulder strength movement" }],
+    rotation: [
+      [{ name: "Dumbbell Overhead Press", sets: 3, reps: "10–12", rest: "75s", note: "Seated for stability" }, { name: "Lateral Raises", sets: 4, reps: "12–15", rest: "60s", note: "Lead with elbows" }, { name: "Cable Lateral Raise", sets: 3, reps: "15 each", rest: "45s", note: "Constant tension" }, { name: "Front Plate Raise", sets: 3, reps: "12", rest: "60s", note: "" }, { name: "Rear Delt Fly", sets: 3, reps: "15", rest: "45s", note: "" }, { name: "Cable Upright Row", sets: 3, reps: "12", rest: "60s", note: "Elbows HIGH" }, { name: "Shrugs", sets: 3, reps: "12–15", rest: "60s", note: "Hold peak 1 sec" }, { name: "Face Pull (rope)", sets: 3, reps: "15", rest: "45s", note: "Shoulder health" }],
+      [{ name: "Arnold Press", sets: 3, reps: "10–12", rest: "75s", note: "All 3 delt heads" }, { name: "Machine Shoulder Press", sets: 3, reps: "10–12", rest: "75s", note: "Guided burnout" }, { name: "Lateral Raises", sets: 4, reps: "12–15", rest: "60s", note: "" }, { name: "Rear Delt Fly", sets: 3, reps: "15", rest: "45s", note: "" }, { name: "Cable Upright Row", sets: 3, reps: "12", rest: "60s", note: "" }, { name: "Shrugs", sets: 4, reps: "12–15", rest: "60s", note: "Go heavy" }, { name: "Cable Lateral Raise", sets: 3, reps: "15 each", rest: "45s", note: "" }, { name: "Face Pull (rope)", sets: 3, reps: "15", rest: "45s", note: "" }],
+      [{ name: "Dumbbell Overhead Press", sets: 4, reps: "8–10", rest: "90s", note: "" }, { name: "Arnold Press", sets: 3, reps: "10–12", rest: "75s", note: "" }, { name: "Lateral Raises", sets: 3, reps: "15", rest: "60s", note: "" }, { name: "Cable Lateral Raise", sets: 3, reps: "15 each", rest: "45s", note: "" }, { name: "Rear Delt Fly", sets: 3, reps: "15", rest: "45s", note: "" }, { name: "Cable Upright Row", sets: 3, reps: "12", rest: "60s", note: "" }, { name: "Shrugs", sets: 3, reps: "12–15", rest: "60s", note: "" }, { name: "Face Pull (rope)", sets: 3, reps: "15", rest: "45s", note: "" }],
+    ]
+  },
+  { // Full Body
+    core: [{ name: "Deadlift", sets: 4, reps: "5–6", rest: "2–3 min", note: "Heaviest lift of the week — form first" }],
+    rotation: [
+      [{ name: "Goblet Squat", sets: 3, reps: "12–15", rest: "60s", note: "Perfect mechanics" }, { name: "Dumbbell Lunges", sets: 3, reps: "10 each", rest: "75s", note: "Torso upright" }, { name: "Cable Crossover", sets: 3, reps: "12–15", rest: "60s", note: "" }, { name: "Lat Pulldown", sets: 3, reps: "10–12", rest: "60s", note: "" }, { name: "Lateral Raises", sets: 3, reps: "15", rest: "45s", note: "" }, { name: "Close-Grip Cable Row", sets: 3, reps: "10–12", rest: "60s", note: "" }, { name: "Bicep Curl 21s", sets: 2, reps: "21", rest: "60s", note: "Bicep finisher" }, { name: "Face Pull (rope)", sets: 3, reps: "15", rest: "45s", note: "Shoulder health" }],
+      [{ name: "Bulgarian Split Squat", sets: 3, reps: "10 each", rest: "90s", note: "Rear foot elevated" }, { name: "Hip Thrust", sets: 3, reps: "10–12", rest: "75s", note: "Squeeze glutes" }, { name: "Incline Dumbbell Press", sets: 3, reps: "10–12", rest: "75s", note: "" }, { name: "Single-Arm DB Row", sets: 3, reps: "10–12 each", rest: "60s", note: "" }, { name: "Lateral Raises", sets: 3, reps: "15", rest: "45s", note: "" }, { name: "Barbell Curl", sets: 3, reps: "10–12", rest: "60s", note: "" }, { name: "Tricep Rope Pushdown", sets: 3, reps: "12–15", rest: "60s", note: "" }, { name: "Cable Crunch", sets: 3, reps: "15", rest: "45s", note: "" }],
+      [{ name: "Hack Squat Machine", sets: 3, reps: "10–12", rest: "90s", note: "" }, { name: "Romanian Deadlift", sets: 3, reps: "10–12", rest: "90s", note: "" }, { name: "Cable Crossover", sets: 3, reps: "12–15", rest: "60s", note: "" }, { name: "Lat Pulldown", sets: 3, reps: "10–12", rest: "75s", note: "" }, { name: "Arnold Press", sets: 3, reps: "10–12", rest: "75s", note: "" }, { name: "Hammer Curl", sets: 3, reps: "12", rest: "45s", note: "" }, { name: "Tricep Dips", sets: 3, reps: "10–12", rest: "60s", note: "" }, { name: "Ab Wheel / Hanging Knee Raise", sets: 3, reps: "10–15", rest: "45s", note: "Core finisher" }],
+    ]
+  },
+];
+
+const dayMeta = [
+  { day: "Day 1", label: "Monday",    focus: "Chest & Triceps",       color: "#E8533F", icon: "💪", warmup: "5 min treadmill + arm circles",        cooldown: "5 min chest & shoulder stretch" },
+  { day: "Day 2", label: "Tuesday",   focus: "Back & Biceps",         color: "#3A7BD5", icon: "🏋️", warmup: "5 min row machine + band pull-aparts", cooldown: "5 min lat & bicep stretch" },
+  { day: "Day 3", label: "Wednesday", focus: "Legs & Core",           color: "#2ECC71", icon: "🦵", warmup: "5 min bike + bodyweight squats",        cooldown: "5 min quad, hamstring & hip flexor stretch" },
+  { day: "Day 4", label: "Thursday",  focus: "Shoulders & Traps",     color: "#9B59B6", icon: "🔺", warmup: "5 min treadmill + shoulder circles",    cooldown: "5 min neck & shoulder stretch" },
+  { day: "Day 5", label: "Friday",    focus: "Full Body & Compounds", color: "#E67E22", icon: "🔥", warmup: "5 min cardio + dynamic stretching",     cooldown: "10 min full-body stretch — great work!" },
+];
+
+const tips = [
+  { icon: "🥩", text: "Eat 0.7–1g protein per lb of bodyweight daily." },
+  { icon: "💧", text: "Drink 2–3 litres of water per day, more on training days." },
+  { icon: "😴", text: "7–9 hours sleep — most muscle repair happens overnight." },
+  { icon: "📈", text: "Progressive overload: add a little weight or a rep each week." },
+  { icon: "🗓️", text: "Rest weekends. Light walking or stretching is great recovery." },
+];
+
+function randomIndices() {
+  return pools.map(p => Math.floor(Math.random() * p.rotation.length));
+}
+
+function buildPlan(indices) {
+  return dayMeta.map((meta, i) => ({
+    ...meta,
+    exercises: [...pools[i].core, ...pools[i].rotation[indices[i]]],
+  }));
+}
+
+export default function App() {
+  const [plan, setPlan] = useState(null);
+  const [indices, setIndices] = useState(null);
+  const [weekNum, setWeekNum] = useState(1);
+  const [activeDay, setActiveDay] = useState(0);
+  const [checked, setChecked] = useState({});
+  const [confirm, setConfirm] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [saveMsg, setSaveMsg] = useState('');
+
+  // Load saved state
+  useEffect(() => {
+    let idx = null, chk = {}, week = 1, day = 0;
+    try { const v = localStorage.getItem("gi"); if (v) idx = JSON.parse(v); } catch(_){}
+    try { const v = localStorage.getItem("gc"); if (v) chk = JSON.parse(v); } catch(_){}
+    try { const v = localStorage.getItem("gm"); if (v) { const m = JSON.parse(v); week = m.w||1; day = m.d||0; } } catch(_){}
+    const usedIdx = idx || randomIndices();
+    setIndices(usedIdx);
+    setPlan(buildPlan(usedIdx));
+    setChecked(chk);
+    setWeekNum(week);
+    setActiveDay(day);
+    setReady(true);
+  }, []);
+
+  const toggle = (di, ei) => setChecked(p => ({ ...p, [`${di}-${ei}`]: !p[`${di}-${ei}`] }));
+
+  const newWeek = () => {
+    const idx = randomIndices();
+    setIndices(idx);
+    setPlan(buildPlan(idx));
+    setWeekNum(w => w+1);
+    setChecked({});
+    setActiveDay(0);
+    setConfirm(false);
+  };
+
+  const saveProgress = () => {
+    try {
+      localStorage.setItem("gi", JSON.stringify(indices));
+      localStorage.setItem("gc", JSON.stringify(checked));
+      localStorage.setItem("gm", JSON.stringify({w:weekNum,d:activeDay}));
+      setSaveMsg('✓ Saved!');
+    } catch(_) {
+      setSaveMsg('⚠ Save failed');
+    }
+    setTimeout(() => setSaveMsg(''), 2500);
+  };
+
+  if (!ready || !plan) return (
+    <div style={{ background:"#0F1117", minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center", flexDirection:"column", gap:16, fontFamily:"system-ui" }}>
+      <div style={{ fontSize:40 }}>💪</div>
+      <div style={{ color:"#888", fontSize:14 }}>Loading your workout...</div>
+    </div>
+  );
+
+  const cur = plan[activeDay];
+  const doneCur = cur.exercises.filter((_,i) => checked[`${activeDay}-${i}`]).length;
+  const doneAll = plan.reduce((a,_,di) => a + plan[di].exercises.filter((_,ei) => checked[`${di}-${ei}`]).length, 0);
+  const totalAll = plan.reduce((a,d) => a + d.exercises.length, 0);
+
+  return (
+    <div style={{ fontFamily:"'Segoe UI',system-ui,sans-serif", background:"#0F1117", minHeight:"100vh", color:"#E8E8E8", paddingBottom:60 }}>
+
+      {confirm && (
+        <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.85)", zIndex:1000, display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
+          <div style={{ background:"#1A1D27", borderRadius:16, padding:"26px 22px", maxWidth:340, width:"100%", border:"1px solid #2A2D3A", textAlign:"center" }}>
+            <div style={{ fontSize:28, marginBottom:10 }}>🔄</div>
+            <div style={{ fontSize:17, fontWeight:700, color:"#FFF", marginBottom:8 }}>Generate New Week?</div>
+            <div style={{ fontSize:13, color:"#888", marginBottom:22 }}>This will shuffle your exercises and clear this week's progress.</div>
+            <div style={{ display:"flex", gap:10 }}>
+              <button onClick={()=>setConfirm(false)} style={{ flex:1, background:"#2A2D3A", color:"#AAA", border:"none", borderRadius:10, padding:12, cursor:"pointer", fontSize:14, fontWeight:600 }}>Cancel</button>
+              <button onClick={newWeek} style={{ flex:1, background:"#E67E22", color:"#FFF", border:"none", borderRadius:10, padding:12, cursor:"pointer", fontSize:14, fontWeight:600 }}>Let's Go! 💪</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Header */}
+      <div style={{ background:"linear-gradient(135deg,#1A1D27,#0F1117)", borderBottom:"1px solid #2A2D3A", padding:"22px 18px 16px" }}>
+        <div style={{ maxWidth:680, margin:"0 auto" }}>
+          <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:12 }}>
+            <div>
+              <div style={{ fontSize:10, letterSpacing:"0.15em", color:"#888", textTransform:"uppercase", marginBottom:4 }}>5-Day · Beginner · Week {weekNum}</div>
+              <h1 style={{ margin:0, fontSize:22, fontWeight:700, color:"#FFF" }}>Your Gym Plan</h1>
+              <p style={{ margin:"5px 0 0", color:"#999", fontSize:12 }}>Tap <span style={{ color:"#FFF", background:"#2A2D3A", padding:"1px 6px", borderRadius:4, fontSize:11 }}>▶</span> on any lift to watch a form guide</p>
+            </div>
+            <button onClick={()=>setConfirm(true)} style={{ flexShrink:0, background:"linear-gradient(135deg,#E67E22,#D35400)", color:"#FFF", border:"none", borderRadius:12, padding:"9px 13px", cursor:"pointer", fontSize:11, fontWeight:700, lineHeight:1.4, textAlign:"center" }}>🔄 New<br/>Week</button>
+          </div>
+          <div style={{ marginTop:12 }}>
+            <div style={{ display:"flex", justifyContent:"space-between", marginBottom:4 }}>
+              <span style={{ fontSize:10, color:"#666" }}>Weekly Progress</span>
+              <span style={{ fontSize:10, color:"#888" }}>{doneAll}/{totalAll}</span>
+            </div>
+            <div style={{ height:3, background:"#2A2D3A", borderRadius:2, overflow:"hidden" }}>
+              <div style={{ height:"100%", width:`${(doneAll/totalAll)*100}%`, background:"linear-gradient(90deg,#E8533F,#E67E22)", borderRadius:2, transition:"width 0.4s" }}/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div style={{ borderBottom:"1px solid #2A2D3A", background:"#13161F", overflowX:"auto" }}>
+        <div style={{ display:"flex", maxWidth:680, margin:"0 auto" }}>
+          {plan.map((d,i) => (
+            <button key={i} onClick={()=>setActiveDay(i)} style={{ background:"none", border:"none", borderBottom:activeDay===i?`3px solid ${d.color}`:"3px solid transparent", padding:"11px 13px", cursor:"pointer", color:activeDay===i?"#FFF":"#666", fontWeight:activeDay===i?600:400, fontSize:12, whiteSpace:"nowrap", transition:"all 0.2s" }}>
+              <span style={{ display:"block", fontSize:9, color:activeDay===i?d.color:"#555", marginBottom:2 }}>{d.label}</span>
+              {d.day}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div style={{ maxWidth:680, margin:"0 auto", padding:"18px 14px 0" }}>
+
+        <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:14, padding:"13px 16px", background:"#1A1D27", borderRadius:12, borderLeft:`4px solid ${cur.color}` }}>
+          <span style={{ fontSize:24 }}>{cur.icon}</span>
+          <div>
+            <div style={{ fontSize:16, fontWeight:700, color:"#FFF" }}>{cur.focus}</div>
+            <div style={{ fontSize:11, color:"#888", marginTop:2 }}>Warm-up: {cur.warmup}</div>
+          </div>
+          <div style={{ marginLeft:"auto", textAlign:"right" }}>
+            <div style={{ fontSize:19, fontWeight:700, color:cur.color }}>{doneCur}/{cur.exercises.length}</div>
+            <div style={{ fontSize:9, color:"#666", letterSpacing:"0.1em" }}>DONE</div>
+          </div>
+        </div>
+
+        <div style={{ height:3, background:"#2A2D3A", borderRadius:2, marginBottom:14, overflow:"hidden" }}>
+          <div style={{ height:"100%", width:`${(doneCur/cur.exercises.length)*100}%`, background:cur.color, borderRadius:2, transition:"width 0.4s" }}/>
+        </div>
+
+        <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+          {cur.exercises.map((ex,i) => {
+            const done = !!checked[`${activeDay}-${i}`];
+            const isKey = i === 0;
+            const query = encodeURIComponent(ex.name + " exercise form tutorial");
+            return (
+              <div key={i} style={{ background:done?"#1A2A1A":"#1A1D27", border:`1px solid ${done?"#2E4A2E":isKey?cur.color+"55":"#2A2D3A"}`, borderRadius:10, padding:"10px 12px", display:"flex", alignItems:"center", gap:10, opacity:done?0.7:1, transition:"all 0.2s" }}>
+                <div onClick={()=>toggle(activeDay,i)} style={{ width:22, height:22, borderRadius:6, flexShrink:0, cursor:"pointer", border:`2px solid ${done?cur.color:"#444"}`, background:done?cur.color:"transparent", display:"flex", alignItems:"center", justifyContent:"center", transition:"all 0.2s" }}>
+                  {done && <span style={{ color:"#FFF", fontSize:11, fontWeight:700 }}>✓</span>}
+                </div>
+                <div onClick={()=>toggle(activeDay,i)} style={{ flex:1, minWidth:0, cursor:"pointer" }}>
+                  <div style={{ fontWeight:600, fontSize:13, color:done?"#888":"#E8E8E8", textDecoration:done?"line-through":"none" }}>
+                    {isKey && <span style={{ fontSize:8, background:cur.color, color:"#FFF", borderRadius:3, padding:"1px 5px", marginRight:6, fontWeight:700 }}>KEY</span>}
+                    {ex.name}
+                  </div>
+                  {ex.note && <div style={{ fontSize:10, color:"#666", marginTop:2 }}>{ex.note}</div>}
+                </div>
+                <div onClick={()=>toggle(activeDay,i)} style={{ textAlign:"right", flexShrink:0, cursor:"pointer" }}>
+                  <div style={{ fontSize:12, fontWeight:700, color:cur.color }}>{ex.sets}×{ex.reps}</div>
+                  <div style={{ fontSize:9, color:"#666", marginTop:1 }}>{ex.rest}</div>
+                </div>
+                <a href={`https://www.youtube.com/results?search_query=${query}`} target="_blank" rel="noopener noreferrer"
+                  style={{ flexShrink:0, width:28, height:28, borderRadius:"50%", background:"#FF0000", border:"none", color:"#FFF", fontSize:12, fontWeight:700, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", textDecoration:"none" }}>
+                  ▶
+                </a>
+              </div>
+            );
+          })}
+        </div>
+
+        <div style={{ marginTop:12, padding:"10px 14px", background:"#13161F", borderRadius:10, border:"1px solid #2A2D3A", fontSize:12, color:"#888" }}>
+          🧘 <strong style={{ color:"#AAA" }}>Cool-down:</strong> {cur.cooldown}
+        </div>
+
+        {/* Save Button */}
+        <div style={{ marginTop:14, display:"flex", gap:10, alignItems:"center" }}>
+          <button onClick={saveProgress} style={{ flex:1, background:"#1A1D27", border:"1px solid #3A7BD5", color:"#3A7BD5", borderRadius:10, padding:"12px", cursor:"pointer", fontSize:14, fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center", gap:8 }}>
+            💾 Save Progress
+          </button>
+          {saveMsg && <div style={{ fontSize:13, color: saveMsg.startsWith('✓') ? "#2ECC71" : "#E8533F", fontWeight:600, whiteSpace:"nowrap" }}>{saveMsg}</div>}
+        </div>
+
+        <div style={{ marginTop:12, padding:"16px 18px", background:"#1A1D27", borderRadius:12, border:"1px dashed #3A3D4A", textAlign:"center" }}>
+          <div style={{ fontSize:12, color:"#888", marginBottom:10 }}>Ready to mix it up next week?</div>
+          <button onClick={()=>setConfirm(true)} style={{ background:"linear-gradient(135deg,#E67E22,#D35400)", color:"#FFF", border:"none", borderRadius:10, padding:"11px 26px", cursor:"pointer", fontSize:13, fontWeight:700 }}>🔄 Generate New Week</button>
+        </div>
+
+        <div style={{ marginTop:24 }}>
+          <div style={{ fontSize:10, letterSpacing:"0.12em", color:"#555", textTransform:"uppercase", marginBottom:10 }}>Key Tips</div>
+          {tips.map((t,i) => (
+            <div key={i} style={{ display:"flex", gap:10, alignItems:"flex-start", padding:"9px 12px", background:"#1A1D27", borderRadius:8, fontSize:12, color:"#AAA", marginBottom:6 }}>
+              <span style={{ fontSize:14 }}>{t.icon}</span><span>{t.text}</span>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginTop:24 }}>
+          <div style={{ fontSize:10, letterSpacing:"0.12em", color:"#555", textTransform:"uppercase", marginBottom:10 }}>This Week's Split</div>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(5,1fr)", gap:6 }}>
+            {plan.map((d,i) => {
+              const dd = d.exercises.filter((_,ei) => checked[`${i}-${ei}`]).length;
+              return (
+                <div key={i} onClick={()=>setActiveDay(i)} style={{ textAlign:"center", padding:"9px 4px", background:activeDay===i?"#1A1D27":"#13161F", borderRadius:8, border:`1px solid ${activeDay===i?d.color:"#2A2D3A"}`, cursor:"pointer" }}>
+                  <div style={{ fontSize:14 }}>{d.icon}</div>
+                  <div style={{ fontSize:8, color:d.color, marginTop:3, fontWeight:600 }}>{d.label.slice(0,3).toUpperCase()}</div>
+                  <div style={{ fontSize:8, color:"#666", marginTop:2 }}>{dd}/{d.exercises.length}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
